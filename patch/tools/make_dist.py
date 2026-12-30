@@ -5,7 +5,7 @@
 The Japanese archive is the one built by `grimtool.py build` (install_test.bat). The output holds
 only what changed (archive header, entry table, replaced entries); everything else is a
 "copy from the original" instruction, so no original game data is distributed.
-The jp DLL (version.dll) rebuilds the Japanese archive from the player's own original archive
+The jp DLL (dsound.dll) rebuilds the Japanese archive from the player's own original archive
 with this file, and opens it instead of the original.
 
 Format (little endian):

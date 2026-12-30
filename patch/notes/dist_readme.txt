@@ -1,4 +1,4 @@
-Grimoire: Heralds of the Winged Exemplar 非公式日本語化パッチ v1.2
+Grimoire: Heralds of the Winged Exemplar 非公式日本語化パッチ v1.3
 ======================================================================
 
 これは「Grimoire: Heralds of the Winged Exemplar」（Steam 版 3.0.0.0-R）を
@@ -12,8 +12,11 @@ Grimoire: Heralds of the Winged Exemplar 非公式日本語化パッチ v1.2
 ■ 入れ方
   1. Steam のライブラリでゲームを右クリック →「管理」→「ローカルファイルを閲覧」で
      ゲームのフォルダ（Grimoire.exe があるフォルダ）を開きます。
-  2. このフォルダの中身（version.dll、grimjp.ini、grimjp フォルダ）を
+  2. この zip の中身（dsound.dll、grimjp.ini、grimjp フォルダ）を
      ゲームのフォルダにそのままコピーします。
+     dsound.dll が Grimoire.exe と同じ場所に並べば正しく入っています。
+     zip を展開してできたフォルダごと入れると、日本語になりません。
+     v1.2 以前を入れていた場合は、古い version.dll を削除してください。
   3. ゲームを起動します。
      初回の起動時だけ、日本語版のデータ（約 80MB）を grimjp\cache フォルダに作ります。
      数秒ほどかかることがあります。
@@ -22,9 +25,11 @@ Grimoire: Heralds of the Winged Exemplar 非公式日本語化パッチ v1.2
 
 ■ 外し方
   ゲームのフォルダから次を削除すると、元の英語版に戻ります。
-    version.dll / grimjp.ini / grimjp.log / grimjp フォルダ
+    dsound.dll / grimjp.ini / grimjp.log / grimjp フォルダ
 
 ■ うまく動かないとき
+  - 英語のまま起動し、grimjp.log もできない場合
+    dsound.dll が読み込まれていません。Grimoire.exe と同じフォルダにあるか確かめてください。
   - 「日本語化データを使えませんでした」と表示される場合
     ゲームの版がこのパッチと違うか、ファイルが壊れている可能性があります。
     英語のまま起動します。Steam で「ゲームファイルの整合性を確認」を行ってから試してください。
@@ -48,6 +53,8 @@ Grimoire: Heralds of the Winged Exemplar 非公式日本語化パッチ v1.2
   - その他の文字は Windows の「MS ゴシック」で表示します。
 
 ■ 更新履歴
+  - v1.3（2026-12-30）
+    Grimoire.exe の互換性の設定（「全画面表示の最適化を無効にする」など）によっては、英語のまま起動することがあったのを直しました（Issue #2）。このため、ファイルの名前が version.dll から dsound.dll に変わりました。zip の中のフォルダもなくし、中身をそのままコピーできるようにしました。
   - v1.2（2026-11-29）
     呪文選択画面の系統ボタンで、火・風・水・地・精の5つが英語で出ていたのを直しました（Issue #1）。ボタンの1文字が重ならないよう、大地は「地」、地獄は「獄」と表示します。
   - v1.1（2026-11-24）

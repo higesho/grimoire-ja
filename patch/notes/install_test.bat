@@ -1,7 +1,7 @@
 @echo off
 rem Installs a test build the same way players install the patch (drop-in, original files untouched):
 rem   the Japanese archive is built from backup\BUNDLE-Z.RSF.orig + the patch folder, turned into
-rem   grimjp\jp_bundle.pat (difference to the original), and version.dll rebuilds it on launch.
+rem   grimjp\jp_bundle.pat (difference to the original), and dsound.dll rebuilds it on launch.
 rem Usage: install_test.bat [patch_dir]   (default: patch_test)
 cd /d "%~dp0"
 set PATCH=%1
@@ -13,8 +13,8 @@ fc /b backup\BUNDLE-Z.RSF.orig ..\BUNDLE-Z.RSF >nul 2>&1 || copy /y backup\BUNDL
 if not exist ..\grimjp mkdir ..\grimjp
 python -I tools\make_dist.py backup\BUNDLE-Z.RSF.orig dist_work\BUNDLE-Z.RSF ..\grimjp\jp_bundle.pat || exit /b 1
 rem test DLL (dll\build.bat test): keeps the [debug] trace/collect options of grimjp.ini
-if not exist dll\test\version.dll (echo dll\test\version.dll not found - run dll\build.bat test & exit /b 1)
-copy /y dll\test\version.dll ..\ >nul
+if not exist dll\test\dsound.dll (echo dll\test\dsound.dll not found - run dll\build.bat test & exit /b 1)
+copy /y dll\test\dsound.dll ..\ >nul
 copy /y dll\grimjp.ini ..\ >nul
 copy /y dll\fonts\misaki8.bin ..\grimjp\ >nul
 copy /y dll\fonts\misaki_LICENSE.txt ..\grimjp\ >nul

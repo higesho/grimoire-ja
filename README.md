@@ -12,7 +12,7 @@ and a Japanese translation of the Grimoire fan wiki.
 ## 入れ方
 
 1. Steam のライブラリでゲームを右クリックし、「管理」→「ローカルファイルを閲覧」でゲームのフォルダを開く。
-2. `Grimoire_JP.zip` の中身（`version.dll`、`grimjp.ini`、`grimjp` フォルダ）をゲームのフォルダにコピーする。
+2. `Grimoire_JP.zip` の中身（`dsound.dll`、`grimjp.ini`、`grimjp` フォルダ）をゲームのフォルダにコピーする。
 3. ゲームを起動する。初めての起動のときだけ、日本語版のデータを `grimjp\cache` に作る。
 
 元のゲームのファイル（Grimoire.exe・BUNDLE-Z.RSF）は書き換えません。配布物に原作のデータは入っていません。
@@ -24,7 +24,7 @@ and a Japanese translation of the Grimoire fan wiki.
 |---|---|
 | `docs/` | サイト（GitHub Pages）。パッチの紹介と Wiki 翻訳 |
 | `wiki/` | Wiki 翻訳の訳文（`ja/`）、題の訳、道具（取り込み・検査・サイト作成）、訳し方の決まり |
-| `patch/dll/` | 日本語を描く `version.dll` のソース（C++、Visual Studio 2022、32 ビット） |
+| `patch/dll/` | 日本語を描く `dsound.dll` のソース（C++、Visual Studio 2022、32 ビット） |
 | `patch/tools/` | パッチを作る道具（Python）。プレイヤーのゲームのファイルから文章を取り出し、訳を組み込む |
 | `patch/glossary/` | 用語集（約 3,700 語）と、戦闘用に短くした魔物の名前 |
 | `patch/notes/` | 作業メモ、訳し方の決まり、プレイヤー向けの説明書 |

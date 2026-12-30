@@ -1,6 +1,6 @@
 // grimjp: Japanese text rendering for Grimoire: Heralds of the Winged Exemplar (3.0.0.0-R)
 //
-// Built as a proxy "version.dll" placed next to Grimoire.exe.
+// Built as a proxy "dsound.dll" placed next to Grimoire.exe.
 //
 // The game draws text through an embedded bitmap-font library (Fastgraph-style).
 // Fonts hold 96 glyphs (0x20-0x7F); the library also supports 256-glyph fonts
@@ -22,41 +22,55 @@
 #include <unordered_map>
 #include <vector>
 
-// ---------------------------------------------------------------- version.dll proxy
+// ---------------------------------------------------------------- dsound.dll proxy
+// Not version.dll: Windows' compatibility layer (AcGenral.dll, e.g. "Disable fullscreen optimizations")
+// loads the system version.dll before the game's imports are resolved, and a proxy with that name is ignored.
 static HMODULE g_real;
-static FARPROC g_fp[17];
-static const char* g_names[17] = {
-    "GetFileVersionInfoA", "GetFileVersionInfoByHandle", "GetFileVersionInfoExA", "GetFileVersionInfoExW",
-    "GetFileVersionInfoSizeA", "GetFileVersionInfoSizeExA", "GetFileVersionInfoSizeExW", "GetFileVersionInfoSizeW",
-    "GetFileVersionInfoW", "VerFindFileA", "VerFindFileW", "VerInstallFileA", "VerInstallFileW",
-    "VerLanguageNameA", "VerLanguageNameW", "VerQueryValueA", "VerQueryValueW"};
+static FARPROC g_fp[12];
+static const char* g_names[12] = {   // index = ordinal - 1 (the game imports DirectSoundCreate by ordinal)
+    "DirectSoundCreate",
+    "DirectSoundEnumerateA",
+    "DirectSoundEnumerateW",
+    "DllCanUnloadNow",
+    "DllGetClassObject",
+    "DirectSoundCaptureCreate",
+    "DirectSoundCaptureEnumerateA",
+    "DirectSoundCaptureEnumerateW",
+    "GetDeviceID",
+    "DirectSoundFullDuplexCreate",
+    "DirectSoundCreate8",
+    "DirectSoundCaptureCreate8"};
 
 static void load_real() {
     char path[MAX_PATH];
     GetSystemDirectoryA(path, MAX_PATH);  // SysWOW64 for a 32-bit process
-    strcat_s(path, "\\version.dll");
+    strcat_s(path, "\\dsound.dll");
     g_real = LoadLibraryA(path);
-    for (int i = 0; i < 17; i++) g_fp[i] = g_real ? GetProcAddress(g_real, g_names[i]) : nullptr;
+    for (int i = 0; i < 12; i++) g_fp[i] = g_real ? GetProcAddress(g_real, g_names[i]) : nullptr;
+}
+
+// v1.2 and older were installed as version.dll; if that file is still there and loaded, leave the work to it
+static bool old_proxy_loaded(HMODULE self) {
+    wchar_t p[MAX_PATH];
+    if (!GetModuleFileNameW(self, p, MAX_PATH)) return false;
+    wchar_t* sl = wcsrchr(p, L'\\'); if (!sl) return false;
+    sl[1] = 0;
+    return !wcscat_s(p, L"version.dll") && GetModuleHandleW(p) != nullptr;
 }
 
 #define STUB(n, i) extern "C" __declspec(naked) void n() { __asm { jmp dword ptr [g_fp + i * 4] } }
-STUB(p_GetFileVersionInfoA, 0)
-STUB(p_GetFileVersionInfoByHandle, 1)
-STUB(p_GetFileVersionInfoExA, 2)
-STUB(p_GetFileVersionInfoExW, 3)
-STUB(p_GetFileVersionInfoSizeA, 4)
-STUB(p_GetFileVersionInfoSizeExA, 5)
-STUB(p_GetFileVersionInfoSizeExW, 6)
-STUB(p_GetFileVersionInfoSizeW, 7)
-STUB(p_GetFileVersionInfoW, 8)
-STUB(p_VerFindFileA, 9)
-STUB(p_VerFindFileW, 10)
-STUB(p_VerInstallFileA, 11)
-STUB(p_VerInstallFileW, 12)
-STUB(p_VerLanguageNameA, 13)
-STUB(p_VerLanguageNameW, 14)
-STUB(p_VerQueryValueA, 15)
-STUB(p_VerQueryValueW, 16)
+STUB(p_DirectSoundCreate, 0)
+STUB(p_DirectSoundEnumerateA, 1)
+STUB(p_DirectSoundEnumerateW, 2)
+STUB(p_DllCanUnloadNow, 3)
+STUB(p_DllGetClassObject, 4)
+STUB(p_DirectSoundCaptureCreate, 5)
+STUB(p_DirectSoundCaptureEnumerateA, 6)
+STUB(p_DirectSoundCaptureEnumerateW, 7)
+STUB(p_GetDeviceID, 8)
+STUB(p_DirectSoundFullDuplexCreate, 9)
+STUB(p_DirectSoundCreate8, 10)
+STUB(p_DirectSoundCaptureCreate8, 11)
 
 // ---------------------------------------------------------------- game addresses (VA, image base 0x400000)
 static uintptr_t g_base;
@@ -1295,6 +1309,7 @@ BOOL WINAPI DllMain(HINSTANCE h, DWORD reason, LPVOID) {
         DisableThreadLibraryCalls(h);
         InitializeCriticalSection(&g_cs);
         load_real();
+        if (old_proxy_loaded(h)) return TRUE;
         load_settings(h);
         // only hook the game itself
         char exe[MAX_PATH]; GetModuleFileNameA(nullptr, exe, MAX_PATH);

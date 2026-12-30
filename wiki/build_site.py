@@ -252,12 +252,12 @@ def top_page(repo):
 <h2>入れ方</h2>
 <ol>
 <li>Steam のライブラリでゲームを右クリックし、「管理」→「ローカルファイルを閲覧」でゲームのフォルダ（Grimoire.exe があるフォルダ）を開きます。</li>
-<li>ダウンロードした zip の中身（<code>version.dll</code>、<code>grimjp.ini</code>、<code>grimjp</code> フォルダ）を、ゲームのフォルダにそのままコピーします。</li>
+<li>ダウンロードした zip の中身（<code>dsound.dll</code>、<code>grimjp.ini</code>、<code>grimjp</code> フォルダ）を、ゲームのフォルダにそのままコピーします。<code>dsound.dll</code> が Grimoire.exe と同じ場所に並べば正しく入っています。zip を展開してできたフォルダごと入れると、日本語になりません。v1.2 以前を入れていた場合は、古い <code>version.dll</code> を削除してください。</li>
 <li>ゲームを起動します。初めての起動のときだけ、日本語版のデータ（約 80MB）を <code>grimjp\\cache</code> に作ります。数秒かかることがあります。</li>
 </ol>
 <p>元のゲームのファイル（Grimoire.exe や BUNDLE-Z.RSF）は書き換えません。配布物に原作のデータは入っていません。</p>
 <h2>外し方</h2>
-<p>ゲームのフォルダから <code>version.dll</code>、<code>grimjp.ini</code>、<code>grimjp.log</code>、<code>grimjp</code> フォルダを消すと、英語版に戻ります。</p>
+<p>ゲームのフォルダから <code>dsound.dll</code>、<code>grimjp.ini</code>、<code>grimjp.log</code>、<code>grimjp</code> フォルダを消すと、英語版に戻ります。</p>
 <h2>遊ぶときの注意</h2>
 <ul>
 <li>NPC への質問は、原作どおり英単語で打ち込みます。会話の中では「黒の魔導士（LICH）」のように、尋ねられる英単語を添えています。</li>
@@ -273,6 +273,7 @@ def top_page(repo):
 <div class="manual">
 <h2>更新履歴</h2>
 <ul>
+<li>v1.3（2026-12-30）: Grimoire.exe の互換性の設定（「全画面表示の最適化を無効にする」など）によっては、英語のまま起動することがあったのを直しました（Issue #2）。このため、ファイルの名前が <code>version.dll</code> から <code>dsound.dll</code> に変わりました。zip の中のフォルダもなくし、中身をそのままコピーできるようにしました。</li>
 <li>v1.2（2026-11-29）: 呪文選択画面の系統ボタンで、火・風・水・地・精の5つが英語で出ていたのを直しました（Issue #1）。ボタンの1文字が重ならないよう、大地は「地」、地獄は「獄」と表示します。</li>
 <li>v1.1（2026-11-24）: ウイルス対策ソフトに誤検知されにくいよう、配布版に不要だった試験用のコードを外し、DLL にバージョン情報を入れました。訳文は前の版と同じです。</li>
 <li>v1.0（2026-11-06）: 最初の版</li>

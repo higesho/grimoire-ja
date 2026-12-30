@@ -13,7 +13,7 @@
   - 0x622E1C 描画（はみ出し処理なし）/ 0x623504 描画（はみ出し処理あり）/ 0x623490 幅 / 0x6230F8 高さ
   - フォントは96文字。ライブラリ自体は256文字のフォント（0x8000 フラグ）にも対応
   - ビットマップは「下の行から順」に格納する
-- 日本語描画: `dll/grimjp.cpp`（代理 `version.dll`）
+- 日本語描画: `dll/grimjp.cpp`（代理 `dsound.dll`）
   - UTF-8 を含む文字列だけ、一時的な256文字フォントを作って元の関数で描く
   - 文字画像は GDI（MS ゴシック）でその場で生成
   - 設定は `grimjp.ini`（フォント名、サイズ補正、ログ）
@@ -127,7 +127,7 @@ DLL のログ上、例外は0件。
 ## 配布（置くだけ方式、2026-11-06）
 
 - 原作のファイル（Grimoire.exe、BUNDLE-Z.RSF）は一切書き換えない。配るのは `dist/Grimoire_JP.zip`（約1.8MB）
-  - `version.dll`、`grimjp.ini`、`grimjp/`（jp_bundle.pat、美咲フォント、ui_strings、exe_strings、tiny_fallback）、説明書
+  - `dsound.dll`、`grimjp.ini`、`grimjp/`（jp_bundle.pat、美咲フォント、ui_strings、exe_strings、tiny_fallback）、説明書
 - `grimjp/jp_bundle.pat`（`tools/make_dist.py`）: 原作の書庫から日本語版の書庫への差分。
   「原作の何バイト目から何バイトをコピー」の指示と、差し替える93項目（訳文・画像・DB）だけを持つ。原作のデータは入らない
   - 先頭に原作の書庫のサイズと CRC32、日本語版のサイズと CRC32
